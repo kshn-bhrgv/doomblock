@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DoomBlock launcher icon — foreground layer (108×108 dp, safe zone 18–90).
+
+  Design:
+   • Indigo shield — represents protection / blocking
+   • White arc gauge inside — represents screen-time tracking
+     Track  : 270° arc (same sweep as the in-app CircularUsageGauge)
+     Fill   : ~65% of track (bright white, round caps)
+   • Small white dot at arc center
+
+  Arc math (center 54,56  radius 13):
+    135°  →  (44.8 , 65.2)   [start of both track and fill]
+     45°  →  (63.2 , 65.2)   [end of 270° track]
+    324°  →  (64.5 , 48.4)   [end of 189° fill  ≈ 70% of 270°]
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ── Shield body ─────────────────────────────────────────────────── -->
+    <path android:pathData="M54,20 L82,31 L82,57 C82,74 66,86 54,86 C42,86 26,74 26,57 L26,31 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="26"
+                android:startY="20"
+                android:endX="82"
+                android:endY="86">
+                <item android:offset="0.0" android:color="#A096FF" />
+                <item android:offset="0.55" android:color="#7B6FFF" />
+                <item android:offset="1.0"  android:color="#4D45A8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- ── Shield top-left highlight (glass sheen) ────────────────────── -->
+    <path
+        android:fillColor="#30FFFFFF"
+        android:pathData="M54,20 L82,31 L76,34 L54,25 L32,34 L26,31 Z" />
+
+    <!-- ── Arc track (270° white at 35% opacity) ──────────────────────── -->
+    <!-- M44.8,65.2  A13,13 0  large-arc=1  sweep=1  63.2,65.2 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#59FFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M44.8,65.2 A13,13 0 1,1 63.2,65.2" />
+
+    <!-- ── Arc fill (~70% = 189°, large-arc=1) ────────────────────────── -->
+    <!-- start 135°→(44.8,65.2)  end 324°→(64.5,48.4) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M44.8,65.2 A13,13 0 1,1 64.5,48.4" />
+
+    <!-- ── Center dot ─────────────────────────────────────────────────── -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,53.5 A2.5,2.5 0 1,0 54,58.5 A2.5,2.5 0 1,0 54,53.5 Z" />
+
+</vector>

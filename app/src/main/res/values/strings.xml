@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">DoomBlock</string>
+    <string name="accessibility_service_label">DoomBlock Window Tracker</string>
+    <string name="accessibility_service_description">Monitors active windows to enforce app usage limits and intercept Play Store installs</string>
+</resources>
